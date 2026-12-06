@@ -120,6 +120,14 @@
       padding: 8px 13px; font-size: 12.5px; font-weight: 600;
     }
     .btn-export:hover { background: rgba(52,211,153,0.25); }
+    .btn-xlsx {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+      background: linear-gradient(135deg, #059669, #10b981); color: #fff;
+      padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 4px 14px rgba(16,185,129,0.32); transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-xlsx:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; }
 
     /* Slider Bar */
     .slider-card {
@@ -170,13 +178,20 @@
 <body>
 <div class="container">
   <header class="hero">
-    <div class="badge-row">
-      <span class="badge">300mm 1b/1c nm DRAM</span>
-      <span class="badge purple">794 Unit Steps · 50 Masks</span>
-      <span class="badge green">67종 전자급 케미칼 전체 BOM</span>
+    <div class="hero-top">
+      <div>
+        <div class="badge-row">
+          <span class="badge">300mm 1b/1c nm DRAM</span>
+          <span class="badge purple">794 Unit Steps · 50 Masks</span>
+          <span class="badge green">67종 전자급 케미칼 전체 BOM</span>
+        </div>
+        <h1>반도체 DRAM 전공정 케미칼 소모량·금액 시뮬레이션 보고서</h1>
+        <p class="subtitle">FEOL → MOL → HARC/ZAZ Capacitor → BEOL 전체 공정 물질수지 모델 &amp; 2026E 국내 삼성전자 · SK하이닉스 연간 케미칼 수요 예측 (환율 1,380 KRW/USD)</p>
+      </div>
+      <a class="btn-xlsx" href="./DRAM_1bc_10K_WPM_Chemical_Databook.xlsx" download="DRAM_1bc_10K_WPM_Chemical_Databook.xlsx">
+        ⬇ 엑셀 데이터북 다운로드 (.xlsx · 7시트)
+      </a>
     </div>
-    <h1>반도체 DRAM 전공정 케미칼 소모량·금액 시뮬레이션 보고서</h1>
-    <p class="subtitle">FEOL → MOL → HARC/ZAZ Capacitor → BEOL 전체 공정 물질수지 모델 &amp; 2026E 국내 삼성전자 · SK하이닉스 연간 케미칼 수요 예측 (환율 1,380 KRW/USD)</p>
   </header>
 
   <nav class="tabs" role="tablist">
