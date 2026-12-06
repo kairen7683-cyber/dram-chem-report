@@ -189,7 +189,7 @@
         <p class="subtitle">FEOL → MOL → HARC/ZAZ Capacitor → BEOL 전체 공정 물질수지 모델 &amp; 2026E 국내 삼성전자 · SK하이닉스 연간 케미칼 수요 예측 (환율 1,380 KRW/USD)</p>
       </div>
       <a class="btn-xlsx" href="./DRAM_1bc_10K_WPM_Chemical_Databook.xlsx" download="DRAM_1bc_10K_WPM_Chemical_Databook.xlsx">
-        ⬇ 엑셀 데이터북 다운로드 (.xlsx · 7시트)
+        ⬇ 엑셀 데이터북 다운로드 (.xlsx · 8시트)
       </a>
     </div>
   </header>
@@ -199,6 +199,7 @@
     <button class="tab-btn" onclick="switchTab('bom', this)">2. 67종 케미칼 전체 BOM</button>
     <button class="tab-btn" onclick="switchTab('korea', this)">3. 삼성·SK하이닉스 연간 예측</button>
     <button class="tab-btn" onclick="switchTab('flow', this)">4. 14개 모듈 &amp; 794 스텝 로그</button>
+    <button class="tab-btn" onclick="switchTab('roadmap', this)">5. 선단화 로드맵 &amp; 실리콘 ALD 전망</button>
   </nav>
 
   <!-- TAB 1: OVERVIEW -->
@@ -420,6 +421,138 @@
       </div>
     </div>
   </section>
+
+  <!-- TAB 5: TECH ROADMAP & SILICON ALD OUTLOOK -->
+  <section id="tab-roadmap" class="panel">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">선단화 최대 수혜 소재 (1d/0a nm)</div>
+        <div class="kpi-val accent">Mo/Ru · MOR</div>
+        <div class="kpi-sub">배선 Mo 전환(+200~400%) · EUV MOR(+60~120%)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">초고종횡비(80:1+) 핵심 소재</div>
+        <div class="kpi-val green">scCO₂ · C₄F₆</div>
+        <div class="kpi-sub">패턴 쓰러짐 방지(+50~100%) · 극저온 HF/C₄F₆</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">3D DRAM 전환 게임 체인저</div>
+        <div class="kpi-val amber">H₃PO₄ (인산)</div>
+        <div class="kpi-sub">2028~2030+ 수직 적층 시 사용량 5~10배 폭증</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">실리콘 ALD 차세대 승자</div>
+        <div class="kpi-val" style="color:#c084fc">Cl-Free · Low-k</div>
+        <div class="kpi-sub">아미노실란(BDEAS/DIPAS) · SiOCN/SiBN · TSA</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">1b/1c nm → 1d(0a) nm 선단화 시 주요 케미칼 웨이퍼당 사용량 증감률 예측 (%)</div>
+      <div class="chart-box" style="height:300px;"><canvas id="roadmapChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">1. 선단화 단계별 케미칼 수요 변화 로드맵 (1b/1c → 1d/0a → 4F² VCT → 3D DRAM)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">성장 등급</th>
+              <th class="left">케미칼 / 소재군</th>
+              <th class="left">코드</th>
+              <th>1b/1c → 1d/0a</th>
+              <th>3D DRAM 영향</th>
+              <th class="left">핵심 기술적 배경</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="left"><span class="badge">Tier 1 폭발</span></td><td class="left"><strong>몰리브덴 / 루테늄 전구체</strong></td><td class="left"><span class="code-tag">MO_RU_PREC</span></td><td style="color:var(--green);font-weight:700">+200~400%</td><td>유지/확대</td><td class="left">10nm 이하 BL/WL에서 텅스텐(WF₆) 비저항 한계 도달 → Mo 전면 전환</td></tr>
+            <tr><td class="left"><span class="badge">Tier 1 폭발</span></td><td class="left"><strong>EUV 포토레지스트 (MOR)</strong></td><td class="left"><span class="code-tag">PR_EUV</span></td><td style="color:var(--green);font-weight:700">+60~120%</td><td>중립/완만</td><td class="left">EUV 5→8~10층 확대 및 고가 주석(Sn) 기반 무기계 MOR 채택</td></tr>
+            <tr><td class="left"><span class="badge">Tier 1 폭발</span></td><td class="left"><strong>초임계 CO₂ 건조제</strong></td><td class="left"><span class="code-tag">SCCO2_DRY</span></td><td style="color:var(--green);font-weight:700">+50~100%</td><td>확대</td><td class="left">AR 80:1+ HARC·4F² VCT 패턴 쓰러짐 방지를 위해 MOL/BL까지 확대</td></tr>
+            <tr><td class="left"><span class="badge">Tier 1 폭발</span></td><td class="left"><strong>High-k 캐패시터 전구체</strong></td><td class="left"><span class="code-tag">TEMAZR</span></td><td style="color:var(--green);font-weight:700">+35~60%</td><td>확대</td><td class="left">셀 면적 축소로 실린더 표면적·ALD 사이클 증가 및 Zr/Hf/Sr 신규 도입</td></tr>
+            <tr><td class="left"><span class="badge purple">Tier 2 고성장</span></td><td class="left"><strong>HARC 식각가스 (+Cryo HF)</strong></td><td class="left"><span class="code-tag">C4F6 · COS</span></td><td style="color:var(--accent);font-weight:700">+30~50%</td><td>폭증 (+100%+)</td><td class="left">초고종횡비 식각 시간 증가, 측벽 보잉 제어, 극저온 무수불산(HF) 도입</td></tr>
+            <tr><td class="left"><span class="badge purple">Tier 2 고성장</span></td><td class="left"><strong>저온 ALD Si 전구체</strong></td><td class="left"><span class="code-tag">HCDS · BDEAS</span></td><td style="color:var(--accent);font-weight:700">+35~60%</td><td>확대</td><td class="left">열예산 축소, Air-Gap 및 Low-k 스페이서 전환으로 고온 LPCVD 대체</td></tr>
+            <tr><td class="left"><span class="badge purple">Tier 2 고성장</span></td><td class="left"><strong>챔버 세정가스</strong></td><td class="left"><span class="code-tag">NF3 → F2/ClF3</span></td><td style="color:var(--accent);font-weight:700">+25~40%</td><td>확대</td><td class="left">총 스텝 794 → 950+ 증가 (GWP 규제로 NF₃ 일부 F₂/ClF₃ 대체 병행)</td></tr>
+            <tr><td class="left"><span class="badge purple">Tier 2 고성장</span></td><td class="left"><strong>나노 세리아·배리어 CMP</strong></td><td class="left"><span class="code-tag">SLURRY_STI_CERIA</span></td><td style="color:var(--accent);font-weight:700">+25~45%</td><td>확대</td><td class="left">Å 단위 초정밀 평탄화 및 HBM4 Cu-to-Cu 하이브리드 본딩 대응</td></tr>
+            <tr><td class="left"><span class="badge green">3D 게임체인저</span></td><td class="left"><strong>고선택비 인산 (Hot Phos)</strong></td><td class="left"><span class="code-tag">H3PO4</span></td><td>+5~15% (2D)</td><td style="color:var(--amber);font-weight:800">+400~900%</td><td class="left">3D DRAM(2028~2030+) 수직 적층 구조 전환 시 희생 SiN 습식 제거 필수</td></tr>
+            <tr><td class="left"><span class="cat-tag">정체/대체</span></td><td class="left">텅스텐 / ArFi PR / 범용 Wet</td><td class="left"><span class="code-tag">WF6 · PR_ARFI · UPW</span></td><td style="color:var(--rose)">-10~+10%</td><td>정체/대체</td><td class="left">WF₆→Mo 대체, ArFi→EUV 통합, UPW/H₂SO₄ 리클레임율 75%+ 고도화</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">2. 실리콘계 CVD · ALD 전구체 심층 전망 (HCDS · DCS · TEOS vs 차세대 무염소·Low-k)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">소재명 (화학식)</th>
+              <th class="left">포지션</th>
+              <th class="left">주력 적용 공정</th>
+              <th class="left">핵심 강점</th>
+              <th class="left">한계 및 리스크</th>
+              <th class="left">향후 3~5년 전망</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="left"><strong>HCDS</strong> (Si₂Cl₆)</td>
+              <td class="left"><span class="badge">현 주력 핵심</span></td>
+              <td class="left">저온 ALD SiN (BL 스페이서·캡핑)</td>
+              <td class="left">DCS 대비 100~150°C 저온화(450~550°C), 우수 단차피복</td>
+              <td class="left">Cl 6개 함유 → NH₄Cl 파티클 &amp; Mo/Ru 부식 우려</td>
+              <td class="left">향후 3~5년 견조 성장 후 중장기 무염소(Cl-free) 전구체와 공존</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>DCS</strong> (SiH₂Cl₂)</td>
+              <td class="left"><span class="cat-tag">성숙 · 가성비</span></td>
+              <td class="left">고온 LPCVD SiN (캐패시터 서포터, 3D NAND)</td>
+              <td class="left">HCDS 대비 1/6 단가($96/kg), 대량 공급망 완성</td>
+              <td class="left">고온(650~750°C) 필요로 선단 스페이서 이탈</td>
+              <td class="left">열예산 여유 공정 및 3D NAND 적층용 기저 물량(Base Load) 방어</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>TEOS</strong> (Si(OC₂H₅)₄)</td>
+              <td class="left"><span class="badge purple">대형 캐시카우</span></td>
+              <td class="left">두꺼운 몰드 산화막, ILD, HBM4 본딩 SiO₂</td>
+              <td class="left">고속 후막 증착, 3D 적층·HBM 하이브리드 본딩 수요</td>
+              <td class="left">초미세 갭필은 FCVD/아미노실란 이동, 단가 경쟁</td>
+              <td class="left">단가 압박은 있으나 절대 톤수는 3D·HBM 확대에 힘입어 완만 증가</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>아미노실란</strong> (BDEAS/DIPAS/3DMAS)</td>
+              <td class="left"><span class="badge green">차세대 고성장</span></td>
+              <td class="left">200~350°C PEALD SiO₂/SiOC, SADP/GAA 스페이서</td>
+              <td class="left"><strong>완전 무염소(Cl-free)</strong>, 초저온·고단차피복</td>
+              <td class="left">높은 kg당 단가($800+/kg)</td>
+              <td class="left">1c/1d DRAM 및 2nm GAA에서 가장 확실한 고성장 실리콘 전구체</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>Low-k SiOCN / SiBN</strong></td>
+              <td class="left"><span class="badge green">차세대 고부가</span></td>
+              <td class="left">1c/1d DRAM Bit Line 초저유전율 스페이서</td>
+              <td class="left">기존 SiN(k≈7) → k≈4~5 구현으로 RC 지연 해결</td>
+              <td class="left">신규 합성·정제 및 팹 퀄(Qual) 진입장벽 높음</td>
+              <td class="left">1d/4F² DRAM 전환 시 고마진 신규 시장 창출</td>
+            </tr>
+            <tr>
+              <td class="left"><strong>TSA</strong> ((SiH₃)₃N) &amp; <strong>Si₂H₆</strong></td>
+              <td class="left"><span class="badge">고성장 특화</span></td>
+              <td class="left">극미세 STI/ILD FCVD 갭필, 저온 시드층</td>
+              <td class="left">무염소, 액상 유동성 갭필로 보이드(Void) 제거</td>
+              <td class="left">자연발화성 및 취급 안전성 관리 필요</td>
+              <td class="left">초미세 갭필·콘포멀 시드 수요 지속 확대</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <strong>핵심 요약:</strong> <strong>TEOS·DCS</strong>는 3D 적층과 HBM 덕분에 물량이 탄탄한 대형 캐시카우, <strong>HCDS</strong>는 향후 3~5년 저온 ALD SiN의 주력 핵심 소재이며, 진정한 차세대 고성장 축은 <strong>무염소 아미노실란(BDEAS/DIPAS) + Low-k(SiOCN/SiBN) + TSA</strong>로 이동하고 있습니다.
+      </div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -499,6 +632,31 @@ function initCharts() {
       plugins: { legend: { display: false } },
       scales: {
         x: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } },
+        y: { ticks: { color: "#e2e8f0", font: { size: 11 } }, grid: { display: false } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById("roadmapChart"), {
+    type: "bar",
+    data: {
+      labels: ["Mo/Ru 전구체", "EUV MOR PR", "scCO2 건조제", "High-k (TEMAZr+)", "저온 ALD Si (BDEAS/HCDS)", "HARC 가스 (C4F6/HF)", "세리아/배리어 CMP", "NF3/F2 세정", "TEOS/DCS", "WF6 (Mo 대체)"],
+      datasets: [{
+        label: "1b/1c → 1d/0a 웨이퍼당 증감률 중앙값 (%)",
+        data: [300, 90, 75, 48, 48, 40, 35, 32, 10, -10],
+        backgroundColor: [
+          "#34d399","#34d399","#34d399","#34d399",
+          "#38bdf8","#38bdf8","#38bdf8","#38bdf8",
+          "#94a3b8","#fb7185"
+        ],
+        borderRadius: 6
+      }]
+    },
+    options: {
+      indexAxis: "y", responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: "#94a3b8", callback: v => (v > 0 ? "+" : "") + v + "%" }, grid: { color: "#1e293b" } },
         y: { ticks: { color: "#e2e8f0", font: { size: 11 } }, grid: { display: false } }
       }
     }
