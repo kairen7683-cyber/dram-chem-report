@@ -156,23 +156,51 @@
     .slider-wrap label strong { color: var(--accent); font-size: 14px; }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
-    /* Tables */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
+    /* Tables — Excel-style Freeze Panes (Top Header + Code Column) */
+    .table-wrap {
+      overflow: auto;
+      max-height: 68vh;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      position: relative;
+    }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; white-space: nowrap; }
     thead th {
       background: #172033; color: #cbd5e1; font-weight: 700; text-align: right;
-      padding: 10px 11px; border-bottom: 1px solid var(--border); position: sticky; top: 0;
+      padding: 10px 11px; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20;
     }
     thead th.left { text-align: left; }
     tbody td {
       padding: 9px 11px; border-bottom: 1px solid #1c273b; text-align: right; color: var(--text);
+      background: var(--surface);
     }
-    tbody td.left { text-align: left; white-space: normal; min-width: 150px; }
-    tbody tr:hover { background: rgba(56,189,248,0.06); }
+    tbody td.left { text-align: left; white-space: normal; min-width: 135px; }
+    tbody tr:hover td { background: #162238; }
     tfoot td {
-      background: #172033; font-weight: 800; padding: 11px; text-align: right; border-top: 2px solid var(--accent);
+      background: #172033; font-weight: 800; padding: 11px; text-align: right;
+      border-top: 2px solid var(--accent); position: sticky; bottom: 0; z-index: 18;
     }
     tfoot td.left { text-align: left; }
+    /* Sticky Code Column */
+    .sticky-code {
+      position: sticky; left: 0; z-index: 15;
+      background: #131c2e !important;
+      box-shadow: 3px 0 8px rgba(0,0,0,0.45);
+      border-right: 1px solid #2b3d5c;
+      white-space: nowrap !important;
+      min-width: 96px !important;
+      max-width: 125px;
+    }
+    thead th.sticky-code {
+      z-index: 35 !important;
+      background: #172033 !important;
+    }
+    tbody tr:hover td.sticky-code {
+      background: #192842 !important;
+    }
+    .col-rank { min-width: 34px !important; width: 34px; text-align: center !important; color: var(--muted); }
     .cat-tag {
       display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 6px;
       background: rgba(148,163,184,0.14); color: #cbd5e1;
@@ -187,6 +215,12 @@
       header.hero { padding: 16px; }
       .kpi-val { font-size: 20px; }
       .chart-box { height: 240px; }
+      .table-wrap { max-height: 64vh; }
+      table { font-size: 11.5px; }
+      thead th, tbody td, tfoot td { padding: 8px 8px; }
+      tbody td.left { min-width: 118px; }
+      .col-rank { display: none; }
+      .sticky-code { min-width: 88px !important; max-width: 112px; font-size: 11px; }
     }
   </style>
 </head>
@@ -289,8 +323,8 @@
         <table>
           <thead>
             <tr>
-              <th class="left">#</th>
-              <th class="left">코드</th>
+              <th class="left col-rank">#</th>
+              <th class="left sticky-code">코드</th>
               <th class="left">케미칼명</th>
               <th class="left">카테고리</th>
               <th>단위</th>
@@ -361,8 +395,8 @@
         <table>
           <thead>
             <tr>
-              <th class="left">#</th>
-              <th class="left">코드</th>
+              <th class="left col-rank">#</th>
+              <th class="left sticky-code">코드</th>
               <th class="left">케미칼명</th>
               <th class="left">카테고리</th>
               <th>단위</th>
@@ -641,8 +675,8 @@
         <table>
           <thead>
             <tr>
-              <th class="left">#</th>
-              <th class="left">코드</th>
+              <th class="left col-rank">#</th>
+              <th class="left sticky-code">코드</th>
               <th class="left">케미칼명</th>
               <th class="left">카테고리</th>
               <th>국내 IC (MT/년)</th>
@@ -816,8 +850,8 @@ function renderBOM() {
     totWfr += b.cost_per_wafer;
     totMoUsd += moUsd;
     return `<tr>
-      <td class="left">${i + 1}</td>
-      <td class="left"><span class="code-tag">${b.code}</span></td>
+      <td class="left col-rank">${i + 1}</td>
+      <td class="left sticky-code"><span class="code-tag">${b.code}</span></td>
       <td class="left">${b.name}</td>
       <td class="left"><span class="cat-tag">${b.category}</span></td>
       <td>${b.unit}</td>
@@ -881,8 +915,8 @@ function renderKorea() {
     const tU = sU + hU;
     sumSecUsd += sU; sumSkhUsd += hU;
     return `<tr>
-      <td class="left">${i + 1}</td>
-      <td class="left"><span class="code-tag">${r.code}</span></td>
+      <td class="left col-rank">${i + 1}</td>
+      <td class="left sticky-code"><span class="code-tag">${r.code}</span></td>
       <td class="left">${r.name}</td>
       <td class="left"><span class="cat-tag">${r.category}</span></td>
       <td>${r.unit}</td>
@@ -1071,8 +1105,8 @@ function renderGlobal() {
     const glM = (isElec ? r.gl_elec_usd : r.gl_ic_usd) / 1e6;
     sumKrEok += krEok; sumGlM += glM;
     return `<tr>
-      <td class="left">${i + 1}</td>
-      <td class="left"><span class="code-tag">${r.code}</span></td>
+      <td class="left col-rank">${i + 1}</td>
+      <td class="left sticky-code"><span class="code-tag">${r.code}</span></td>
       <td class="left">${r.name}</td>
       <td class="left"><span class="cat-tag">${r.category}</span></td>
       <td>${fmtNum(r.kr_ic_mt, 1)}</td>
