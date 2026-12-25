@@ -1,0 +1,26 @@
+{
+  "name": "반도체 DRAM 케미칼 시뮬레이터 & 글로벌 수요 보고서",
+  "short_name": "반도체 케미칼",
+  "description": "300mm 1b/1c nm DRAM 전공정 70종 케미칼 BOM · 삼성/SK하이닉스 연간 예측 · 글로벌 83종 수요 확장 PWA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
