@@ -1,4 +1,4 @@
-const CACHE_NAME = "dram-chem-pwa-v20261225";
+const CACHE_NAME = "dram-chem-pwa-v20261225b";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
